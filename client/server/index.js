@@ -1,4 +1,4 @@
-const URL = "http://localhost:3000/usuaris";
+const URL = "http://localhost:3000/users";
 
 /**
  *
@@ -7,7 +7,9 @@ const URL = "http://localhost:3000/usuaris";
 function imprimirLlistaUsuaris(dades) {
   html = "<ul>";
   dades.forEach(usuari => {
-    html += `<li>${usuari.firstName} ${usuari.lastName} ${usuari.age}</li>`;
+    html += `<li>${usuari.lastName}, 
+        ${usuari.firstName} - 
+        ${usuari.age} - ${usuari.address.city}</li>`;
   });
   html += "</ul>";
   divLlistaUsuaris.innerHTML = html;
@@ -19,10 +21,12 @@ let btnFiltre = document.querySelector("#btnFiltre");
 let divLlistaUsuaris = document.querySelector("#divLlistaUsuaris");
 /** @type {HTMLButtonElement} */
 let btnCarregarUsuaris = document.querySelector("#btnCarregarUsuaris");
+/** @type {HTMLButtonElement} */
+let btnAfegirUsuari = document.getElementById("btnAfegirUsuari");
 btnCarregarUsuaris.addEventListener("click", (controlActual, ev) => {
   fetch(URL)
     .then(resposta => {
-      //   console.log(resposta);
+      console.log(resposta);
       return resposta.json();
     })
     .then(dades => {
@@ -32,17 +36,22 @@ btnCarregarUsuaris.addEventListener("click", (controlActual, ev) => {
 });
 
 btnFiltre.addEventListener("click", () => {
+  //Filtrar per el que digui l'input.
   /** @type {HTMLInputElement} */
   let inputFiltreAge = document.getElementById("inputFiltreAge");
-  let edatFiltre = Number(inputFiltreAge.value);
+  let edatFiltre = inputFiltreAge.value;
 
-  fetch(URL + `?_where={"age":${edatFiltre}`)
+  fetch(URL + `?_where={"age":{"eq":${edatFiltre}}}`)
     .then(resposta => {
-      //   console.log(resposta);
+      console.log(resposta);
       return resposta.json();
     })
     .then(dades => {
       console.log(dades);
       imprimirLlistaUsuaris(dades);
     });
+});
+
+btnAfegirUsuari.addEventListener("click", () => {
+  window.location.assign("crearUsuari.html");
 });

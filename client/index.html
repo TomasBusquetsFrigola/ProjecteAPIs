@@ -5,22 +5,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Applicació d'usuaris</title>
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 
 <body>
-    <!-- Consulta dummyJSON
-    <div id="body">
-        <button id="btnMostrarFiltre">Mostrar Filtre</button>
-
-        <div id="divFiltres">
-
-        </div>
-
-        <div id="contenidor">
-
-        </div>
-    </div> -->
     <h1>Llistat usuaris</h1>
+    <div>
+        <button id="btnCarregarUsuaris">
+            Carregar usuaris
+        </button>
+        <button id="btnAfegirUsuari">
+            Afegir Usuari
+        </button>
+    </div>
+
     <input type="number" id="inputFiltreAge">
     <button id="btnFiltre" class="boto">
         Filtre
@@ -28,9 +26,6 @@
     <div id="divLlistaUsuaris">
 
     </div>
-    <button id="btnCarregarUsuaris">
-        Carregar usuaris
-    </button>
     <script src="server/index.js"></script>
 </body>
 
