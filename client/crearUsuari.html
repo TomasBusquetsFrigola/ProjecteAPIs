@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Crear Usuari</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="server/utils.js"></script>
 </head>
 
 <body>
@@ -13,11 +14,12 @@
         <label for="username" class="etiqueta">Username: </label>
         <input type="text" name="username" id="inputUsername" class="caixaText">
         <label for="age" class="etiqueta">Age: </label>
-        <input type="text" name="age" id="inputAge" class="caixaText">
+        <input type="number" name="age" id="inputAge" class="caixaText">
         <label for="age" class="etiqueta">University: </label>
         <input type="text" name="university" id="inputUniversity" class="caixaText">
-        <input type="submit" id="inputCrear" class="boto">
+        <button id="inputCrear" class="boto">Enviar</button>
     </form>
+    <script src="server/crearUsuari.js"></script>
 </body>
 
 </html>
