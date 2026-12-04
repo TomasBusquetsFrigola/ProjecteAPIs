@@ -11,8 +11,9 @@ crearUsuari.addEventListener("click", () => {
     inputUsername.textContent.trim() != "" &&
     inputUniversity.textContent.trim() != "" &&
     parseInt(inputAge.textContent) != Nan
-  )
+  ) {
     error = false;
+  }
 
   let url = URL;
   let data = {
